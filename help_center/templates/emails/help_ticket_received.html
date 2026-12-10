@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format((ticket.contact_name or "")|e) }}</p>
+	<p>{{ _("Thank you for contacting {0}. We received your request and opened ticket {1}.").format(brand|e, "<b>" ~ ticket.name ~ "</b>") }}</p>
+	<p style="padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ ticket.subject|e }}</p>
+	<p>{{ _("Reply to this email to add anything; keep the ticket number in the subject.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3730a3; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Follow your ticket") }}</a></p>
+</div>

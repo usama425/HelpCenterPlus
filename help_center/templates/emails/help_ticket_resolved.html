@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format((ticket.contact_name or "")|e) }}</p>
+	<p>{{ _("We have resolved your ticket {0}: {1}.").format("<b>" ~ ticket.name ~ "</b>", ticket.subject|e) }}</p>
+	{% if ticket.resolution_notes %}<div style="padding: 10px 12px; background: #ebfbee; border-radius: 6px;">{{ ticket.resolution_notes }}</div>{% endif %}
+	<p>{{ _("If something is still not right, just reply to this email and the ticket opens again.") }}</p>
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #3730a3; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("View the ticket") }}</a></p>
+</div>
