@@ -14,8 +14,7 @@
 			{% for r in range(1, 6) %}<button type="submit" name="rating" value="{{ r }}" class="{% if result and result.rating == r %}on{% else %}{% endif %}">{{ "★" * r }}</button>{% endfor %}
 		</div>
 		<div class="form-group"><label>{{ _("Anything to add?") }}</label><textarea class="form-control" name="comment" rows="4">{{ (result.comment or "")|e }}</textarea></div>
-		<input type="hidden" name="rating" value="{{ result.rating or '' }}">
-		{% if result and result.rating %}<p class="hc-ok">{{ _("Thank you: you gave {0} star(s). Change it any time with the buttons above.").format(result.rating) }}</p><button class="btn btn-primary" type="submit">{{ _("Save comment") }}</button>{% else %}{% endif %}
+		{% if result and result.rating %}<p class="hc-ok">{{ _("Thank you: you gave {0} star(s). Change it any time with the buttons above.").format(result.rating) }}</p><button class="btn btn-primary" type="submit" name="rating" value="{{ result.rating }}">{{ _("Save comment") }}</button>{% else %}{% endif %}
 	</form>
 	{% endif %}
 </div>
