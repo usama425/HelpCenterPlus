@@ -155,3 +155,108 @@ def ticket_status(ticket: str) -> dict:
 		k: doc.get(k)
 		for k in ("name", "status", "priority", "agent", "sla_status", "resolved_on", "modified")
 	}
+
+
+# ---------------------------------------------------------------- pages
+INBOX_FIELDS = [
+	"name",
+	"subject",
+	"status",
+	"priority",
+	"sla_status",
+	"agent",
+	"team",
+	"contact_name",
+	"raised_by",
+	"first_response_due",
+	"first_responded_on",
+	"resolution_due",
+	"last_customer_reply",
+	"modified",
+	"channel",
+]
+
+
+@frappe.whitelist()
+def inbox(view: str = "mine") -> list[dict]:
+	require(*STAFF)
+	from help_center.utils.permissions import teams_of
+
+	open_statuses = ("Open", "In Progress", "Waiting on Customer", "On Hold")
+	filters = {"status": ("in", open_statuses)}
+	if view == "mine":
+		filters["agent"] = frappe.session.user
+	elif view == "unassigned":
+		filters["agent"] = ("is", "not set")
+	elif view == "team":
+		filters["team"] = ("in", teams_of(frappe.session.user) or [""])
+	elif view == "risk":
+		filters["sla_status"] = ("in", ("At Risk", "Breached"))
+	elif view == "waiting":
+		filters["status"] = "Waiting on Customer"
+	return frappe.get_list(
+		"Help Ticket",
+		filters=filters,
+		fields=INBOX_FIELDS,
+		order_by="field(priority, 'Urgent', 'High', 'Medium', 'Low'), resolution_due asc",
+		limit_page_length=300,
+	)
+
+
+@frappe.whitelist()
+def take_ticket(ticket: str) -> str:
+	doc = _doc("Help Ticket", ticket)
+	doc.agent = frappe.session.user
+	if doc.status == "Open":
+		doc.status = "In Progress"
+	doc.save()
+	return doc.agent
+
+
+@frappe.whitelist()
+def dashboard() -> dict:
+	require(*STAFF)
+	from frappe.utils import add_days, getdate, nowdate
+
+	from help_center.utils import reports
+
+	today = getdate(nowdate())
+	days = [add_days(today, -i) for i in range(13, -1, -1)]
+	created = dict(
+		frappe.db.sql(
+			"select date(creation), count(*) from `tabHelp Ticket` where creation >= %s group by date(creation)",
+			days[0],
+		)
+	)
+	resolved = dict(
+		frappe.db.sql(
+			"select date(resolved_on), count(*) from `tabHelp Ticket` where resolved_on >= %s group by date(resolved_on)",
+			days[0],
+		)
+	)
+	since = add_days(today, -30)
+	agents = frappe.db.sql(
+		"""select agent, count(*) as resolved, avg(first_response_minutes) as frt, avg(nullif(csat_rating, 0)) as csat,
+			sum(response_breached = 0 and resolution_breached = 0) * 100 / count(*) as sla
+		from `tabHelp Ticket` where agent is not null and resolved_on >= %s group by agent order by resolved desc limit 15""",
+		since,
+		as_dict=True,
+	)
+	for row in agents:
+		row.agent_name = frappe.utils.get_fullname(row.agent)
+	return {
+		"kpis": reports.kpis(),
+		"days": [
+			{"label": d.strftime("%d %b"), "created": created.get(d, 0), "resolved": resolved.get(d, 0)}
+			for d in days
+		],
+		"by_channel": frappe.db.sql(
+			"select channel, count(*) from `tabHelp Ticket` where creation >= %s group by channel order by 2 desc",
+			since,
+		),
+		"backlog": frappe.db.sql(
+			"""select coalesce(team, ''), count(*), sum(sla_status = 'Breached') from `tabHelp Ticket`
+			where status in ('Open', 'In Progress', 'Waiting on Customer', 'On Hold') group by team order by 2 desc"""
+		),
+		"agents": agents,
+	}
