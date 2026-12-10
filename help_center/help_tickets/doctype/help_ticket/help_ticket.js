@@ -56,7 +56,41 @@ frappe.ui.form.on("Help Ticket", {
 				), __("Actions"));
 		}
 		if (d.customer) frm.add_custom_button(__("Customer's Tickets"), () => frappe.set_route("List", "Help Ticket", { customer: d.customer }), __("Actions"));
+		if (!["Closed"].includes(d.status)) frm.add_custom_button(__("Canned Response"), () => frm.trigger("canned"));
+		if (["Resolved", "Closed"].includes(d.status) && !d.csat_sent && d.raised_by) {
+			frm.add_custom_button(__("Ask for Rating"), () => help_center.call("send_csat", { ticket: d.name }).then(() => frm.reload_doc()), __("Actions"));
+		}
+		if (d.csat_rating) frm.dashboard.add_indicator(`${__("Rated")} ${help_center.stars(d.csat_rating)}`, d.csat_rating >= 4 ? "green" : d.csat_rating == 3 ? "orange" : "red");
 		frm.trigger("sla_banner");
+	},
+	canned(frm) {
+		help_center.call("canned_responses", { ticket: frm.doc.name }).then((rows) => {
+			if (!rows.length) return frappe.msgprint(__("No canned responses yet: add some under Help Canned Response."));
+			const d = new frappe.ui.Dialog({ title: __("Canned Responses"), fields: [{ fieldname: "list", fieldtype: "HTML" }] });
+			d.fields_dict.list.$wrapper.html(
+				`<div class="hc-canned">${rows.map((r) => `<div class="hc-card" data-name="${help_center.e(r.name)}"><b>${help_center.e(r.title)}</b>
+					<div class="text-muted small">${[r.team, r.set_status && __("then {0}", [__(r.set_status)]), r.set_priority && __("priority {0}", [__(r.set_priority)])].filter(Boolean).map(help_center.e).join(" · ")}</div></div>`).join("")}</div>`
+			);
+			d.fields_dict.list.$wrapper.on("click", ".hc-card", (e) => {
+				const name = $(e.currentTarget).attr("data-name");
+				d.hide();
+				help_center.call("render_canned", { ticket: frm.doc.name, response: name }).then((r) => {
+					new frappe.views.CommunicationComposer({
+						doc: frm.doc,
+						frm,
+						subject: r.subject,
+						recipients: frm.doc.raised_by,
+						message: r.content,
+						real_name: frm.doc.contact_name,
+					});
+					const changes = {};
+					if (r.set_status) changes.status = r.set_status;
+					if (r.set_priority) changes.priority = r.set_priority;
+					if (Object.keys(changes).length) frm.set_value(changes).then(() => frm.save());
+				});
+			});
+			d.show();
+		});
 	},
 	sla_banner(frm) {
 		const d = frm.doc;
