@@ -23,6 +23,7 @@
   "auto_close_days",
   "reopen_days",
   "duplicate_window_hours",
+  "restrict_agents_to_teams",
   "sla_section",
   "default_sla_policy",
   "at_risk_percent",
@@ -142,6 +143,12 @@
    "fieldtype": "Int",
    "label": "Flag Duplicates within (hours)",
    "default": "24"
+  },
+  {
+   "fieldname": "restrict_agents_to_teams",
+   "fieldtype": "Check",
+   "label": "Agents See Only Their Teams",
+   "description": "Help Agents then see tickets of their teams, tickets assigned to them and tickets with no team. Help Managers see everything."
   },
   {
    "fieldname": "sla_section",
