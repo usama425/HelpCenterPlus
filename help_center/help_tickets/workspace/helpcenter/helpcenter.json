@@ -1,0 +1,379 @@
+{
+ "charts": [
+  {
+   "chart_name": "Help Tickets Created",
+   "label": "Help Tickets Created"
+  },
+  {
+   "chart_name": "Help Tickets Resolved",
+   "label": "Help Tickets Resolved"
+  },
+  {
+   "chart_name": "Help Open Tickets by Status",
+   "label": "Help Open Tickets by Status"
+  },
+  {
+   "chart_name": "Help Tickets by Channel",
+   "label": "Help Tickets by Channel"
+  }
+ ],
+ "content": "[{\"id\": \"hcw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Support Today</b></span>\", \"col\": 12}}, {\"id\": \"hcw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help Open Tickets\", \"col\": 4}}, {\"id\": \"hcw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help Unassigned Tickets\", \"col\": 4}}, {\"id\": \"hcw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help At Risk Tickets\", \"col\": 4}}, {\"id\": \"hcw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help Breached Tickets\", \"col\": 4}}, {\"id\": \"hcw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help Tickets Today\", \"col\": 4}}, {\"id\": \"hcw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Help Resolved Today\", \"col\": 4}}, {\"id\": \"hcw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hcw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Agent Inbox\", \"col\": 2}}, {\"id\": \"hcw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dashboard\", \"col\": 2}}, {\"id\": \"hcw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Tickets\", \"col\": 2}}, {\"id\": \"hcw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Knowledge Base\", \"col\": 2}}, {\"id\": \"hcw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Canned Responses\", \"col\": 2}}, {\"id\": \"hcw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 2}}, {\"id\": \"hcw0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hcw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Help Tickets Created\", \"col\": 6}}, {\"id\": \"hcw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Help Tickets Resolved\", \"col\": 6}}, {\"id\": \"hcw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Help Open Tickets by Status\", \"col\": 6}}, {\"id\": \"hcw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Help Tickets by Channel\", \"col\": 6}}, {\"id\": \"hcw0000019\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hcw0000020\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Records and Reports</b></span>\", \"col\": 12}}, {\"id\": \"hcw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Tickets\", \"col\": 4}}, {\"id\": \"hcw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Customers\", \"col\": 4}}, {\"id\": \"hcw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Knowledge Base\", \"col\": 4}}, {\"id\": \"hcw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"hcw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-10 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "support",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "HelpCenter",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tickets",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ticket",
+   "link_count": 0,
+   "link_to": "Help Ticket",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Canned Response",
+   "link_count": 0,
+   "link_to": "Help Canned Response",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSAT Response",
+   "link_count": 0,
+   "link_to": "Help CSAT Response",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customers",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Help Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Organisation",
+   "link_count": 0,
+   "link_to": "Help Organisation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Knowledge Base",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KB Article",
+   "link_count": 0,
+   "link_to": "Help KB Article",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KB Category",
+   "link_count": 0,
+   "link_to": "Help KB Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KB Feedback",
+   "link_count": 0,
+   "link_to": "Help KB Feedback",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Ticket Volume",
+   "link_count": 0,
+   "link_to": "Help Ticket Volume",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SLA Compliance",
+   "link_count": 0,
+   "link_to": "Help SLA Compliance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Backlog Ageing",
+   "link_count": 0,
+   "link_to": "Help Backlog Ageing",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Agent Performance",
+   "link_count": 0,
+   "link_to": "Help Agent Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "CSAT Summary",
+   "link_count": 0,
+   "link_to": "Help CSAT Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "KB Effectiveness",
+   "link_count": 0,
+   "link_to": "Help KB Effectiveness",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Team",
+   "link_count": 0,
+   "link_to": "Help Team",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SLA Policy",
+   "link_count": 0,
+   "link_to": "Help SLA Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Channel",
+   "link_count": 0,
+   "link_to": "Help Channel",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Routing Rule",
+   "link_count": 0,
+   "link_to": "Help Routing Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ticket Type",
+   "link_count": 0,
+   "link_to": "Help Ticket Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "HelpCenter Settings",
+   "link_count": 0,
+   "link_to": "HelpCenter Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Help Tickets",
+ "name": "HelpCenter",
+ "number_cards": [
+  {
+   "label": "Help Open Tickets",
+   "number_card_name": "Help Open Tickets"
+  },
+  {
+   "label": "Help Unassigned Tickets",
+   "number_card_name": "Help Unassigned Tickets"
+  },
+  {
+   "label": "Help At Risk Tickets",
+   "number_card_name": "Help At Risk Tickets"
+  },
+  {
+   "label": "Help Breached Tickets",
+   "number_card_name": "Help Breached Tickets"
+  },
+  {
+   "label": "Help Tickets Today",
+   "number_card_name": "Help Tickets Today"
+  },
+  {
+   "label": "Help Resolved Today",
+   "number_card_name": "Help Resolved Today"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Help Manager"
+  },
+  {
+   "role": "Help Agent"
+  },
+  {
+   "role": "Help KB Editor"
+  }
+ ],
+ "sequence_id": 22.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Agent Inbox",
+   "link_to": "help-inbox",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Dashboard",
+   "link_to": "help-dashboard",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Tickets",
+   "link_to": "Help Ticket",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Knowledge Base",
+   "link_to": "Help KB Article",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Canned Responses",
+   "link_to": "Help Canned Response",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Settings",
+   "link_to": "HelpCenter Settings",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "HelpCenter"
+}
