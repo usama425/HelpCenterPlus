@@ -49,6 +49,11 @@ def notify(users, subject: str, doctype: str | None = None, name: str | None = N
 
 
 def ticket_created(ticket) -> None:
+	from help_center.utils import emails
+
+	# email tickets are acknowledged once their first mail is filed (utils/inbox.py)
+	if ticket.channel in ("Portal", "API"):
+		emails.auto_reply(ticket)
 	publish("ticket", name=ticket.name)
 
 
@@ -65,4 +70,7 @@ def ticket_assigned(ticket, user: str) -> None:
 
 
 def ticket_resolved(ticket) -> None:
+	from help_center.utils import emails
+
+	emails.resolved(ticket)
 	publish("ticket", name=ticket.name)
