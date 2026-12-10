@@ -41,3 +41,7 @@ website_route_rules = [
 	{"from_route": "/help/article/<article>", "to_route": "help-article"},
 	{"from_route": "/help/<category>", "to_route": "help-category"},
 ]
+
+# Customers see their own tickets; agents optionally only their teams'
+permission_query_conditions = {"Help Ticket": "help_center.utils.permissions.ticket_query"}
+has_permission = {"Help Ticket": "help_center.utils.permissions.ticket_permission"}
