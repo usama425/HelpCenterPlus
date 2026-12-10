@@ -29,3 +29,9 @@ before_tests = "help_center.install.before_tests"
 doc_events = {
 	"Communication": {"after_insert": "help_center.utils.inbox.on_communication"},
 }
+
+# The help centre
+website_route_rules = [
+	{"from_route": "/help/article/<article>", "to_route": "help-article"},
+	{"from_route": "/help/<category>", "to_route": "help-category"},
+]
