@@ -268,3 +268,13 @@ def dashboard() -> dict:
 		),
 		"agents": agents,
 	}
+
+
+# ---------------------------------------------------------------- ERPNext
+@frappe.whitelist(methods=["POST"])
+def import_from_erpnext() -> dict:
+	from help_center.utils import erpnext
+	from help_center.utils.roles import MANAGER
+
+	require(MANAGER)
+	return erpnext.import_customers()

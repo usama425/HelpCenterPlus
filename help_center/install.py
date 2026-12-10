@@ -21,8 +21,28 @@ def after_install():
 	create_roles()
 	create_masters()
 	setup_settings()
+	sync_custom_fields()
 	frappe.db.commit()
 	print(_("HelpCenter+ installed. Open the HelpCenter+ workspace to get started."))
+
+
+def after_migrate():
+	# ERPNext may be installed after HelpCenter+, so (re)apply its field on every migrate
+	sync_custom_fields()
+
+
+def sync_custom_fields():
+	from help_center.utils.erpnext import sync_custom_fields as sync
+
+	sync()
+
+
+def before_uninstall():
+	from help_center.utils.erpnext import get_custom_fields
+
+	for doctype, fields in get_custom_fields().items():
+		for field in fields:
+			frappe.db.delete("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]})
 
 
 def before_tests():
