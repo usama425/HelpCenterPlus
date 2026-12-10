@@ -1,0 +1,497 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "email_append_to": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket_tab",
+  "naming_series",
+  "subject",
+  "raised_by",
+  "contact_name",
+  "customer",
+  "organisation",
+  "cb_1",
+  "status",
+  "priority",
+  "ticket_type",
+  "team",
+  "agent",
+  "channel",
+  "description_section",
+  "description",
+  "tags",
+  "sla_tab",
+  "sla_policy",
+  "sla_status",
+  "escalated",
+  "cb_2",
+  "first_response_due",
+  "first_responded_on",
+  "response_breached",
+  "cb_3",
+  "resolution_due",
+  "resolved_on",
+  "resolution_breached",
+  "clock_section",
+  "paused_minutes",
+  "paused_since",
+  "cb_4",
+  "first_response_minutes",
+  "resolution_minutes",
+  "resolution_tab",
+  "resolution_notes",
+  "kb_article",
+  "cb_5",
+  "closed_on",
+  "reopened_count",
+  "duplicate_of",
+  "time_section",
+  "time_logs",
+  "total_minutes",
+  "activity_tab",
+  "last_customer_reply",
+  "last_agent_reply",
+  "via_channel",
+  "email_account",
+  "cb_6",
+  "csat_rating",
+  "csat_comment",
+  "csat_sent",
+  "access_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket_tab",
+   "fieldtype": "Tab Break",
+   "label": "Ticket"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HT-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "HT-.#####"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Data",
+   "label": "Raised By (Email)",
+   "options": "Email",
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "contact_name",
+   "fieldtype": "Data",
+   "label": "Contact Name"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Help Customer",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "organisation",
+   "fieldtype": "Link",
+   "label": "Organisation",
+   "options": "Help Organisation",
+   "fetch_from": "customer.organisation",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nIn Progress\nWaiting on Customer\nOn Hold\nResolved\nClosed",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nUrgent",
+   "default": "Medium",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "ticket_type",
+   "fieldtype": "Link",
+   "label": "Ticket Type",
+   "options": "Help Ticket Type",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Link",
+   "label": "Team",
+   "options": "Help Team",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User",
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "Email\nPortal\nAPI\nPhone\nChat",
+   "default": "Email",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "tags",
+   "fieldtype": "Data",
+   "label": "Tags",
+   "description": "Comma separated."
+  },
+  {
+   "fieldname": "sla_tab",
+   "fieldtype": "Tab Break",
+   "label": "SLA"
+  },
+  {
+   "fieldname": "sla_policy",
+   "fieldtype": "Link",
+   "label": "SLA Policy",
+   "options": "Help SLA Policy",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sla_status",
+   "fieldtype": "Select",
+   "label": "SLA",
+   "options": "On Track\nAt Risk\nBreached\nPaused\nMet",
+   "default": "On Track",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "escalated",
+   "fieldtype": "Check",
+   "label": "Escalated",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_response_due",
+   "fieldtype": "Datetime",
+   "label": "First Response Due",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "first_responded_on",
+   "fieldtype": "Datetime",
+   "label": "First Responded On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "response_breached",
+   "fieldtype": "Check",
+   "label": "Response Breached",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resolution_due",
+   "fieldtype": "Datetime",
+   "label": "Resolution Due",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Datetime",
+   "label": "Resolved On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "resolution_breached",
+   "fieldtype": "Check",
+   "label": "Resolution Breached",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "clock_section",
+   "fieldtype": "Section Break",
+   "label": "Clock"
+  },
+  {
+   "fieldname": "paused_minutes",
+   "fieldtype": "Float",
+   "label": "Paused (working minutes)",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "paused_since",
+   "fieldtype": "Datetime",
+   "label": "Paused Since",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_response_minutes",
+   "fieldtype": "Float",
+   "label": "First Response (working minutes)",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "resolution_minutes",
+   "fieldtype": "Float",
+   "label": "Resolution (working minutes)",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "1"
+  },
+  {
+   "fieldname": "resolution_tab",
+   "fieldtype": "Tab Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolution_notes",
+   "fieldtype": "Text Editor",
+   "label": "Resolution Notes"
+  },
+  {
+   "fieldname": "kb_article",
+   "fieldtype": "Link",
+   "label": "Answered by Article",
+   "options": "Help KB Article"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reopened_count",
+   "fieldtype": "Int",
+   "label": "Reopened Count",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "duplicate_of",
+   "fieldtype": "Link",
+   "label": "Duplicate Of",
+   "options": "Help Ticket"
+  },
+  {
+   "fieldname": "time_section",
+   "fieldtype": "Section Break",
+   "label": "Time Spent"
+  },
+  {
+   "fieldname": "time_logs",
+   "fieldtype": "Table",
+   "label": "Time Logs",
+   "options": "Help Ticket Time Log"
+  },
+  {
+   "fieldname": "total_minutes",
+   "fieldtype": "Int",
+   "label": "Total (minutes)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "activity_tab",
+   "fieldtype": "Tab Break",
+   "label": "Activity"
+  },
+  {
+   "fieldname": "last_customer_reply",
+   "fieldtype": "Datetime",
+   "label": "Last Customer Reply",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_agent_reply",
+   "fieldtype": "Datetime",
+   "label": "Last Agent Reply",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "via_channel",
+   "fieldtype": "Link",
+   "label": "Via Channel",
+   "options": "Help Channel",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_account",
+   "fieldtype": "Link",
+   "label": "Email Account",
+   "options": "Email Account",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "csat_rating",
+   "fieldtype": "Int",
+   "label": "Customer Rating",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "csat_comment",
+   "fieldtype": "Small Text",
+   "label": "Customer Comment",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "csat_sent",
+   "fieldtype": "Check",
+   "label": "Rating Requested",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "access_key",
+   "fieldtype": "Data",
+   "label": "Access Key",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Help Tickets",
+ "name": "Help Ticket",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Help Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Help Agent",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Help Customer",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "subject,raised_by,customer,status",
+ "sender_field": "raised_by",
+ "sender_name_field": "contact_name",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "subject_field": "subject",
+ "title_field": "subject",
+ "track_changes": 1
+}
