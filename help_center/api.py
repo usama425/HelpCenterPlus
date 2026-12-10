@@ -278,3 +278,14 @@ def import_from_erpnext() -> dict:
 
 	require(MANAGER)
 	return erpnext.import_customers()
+
+
+# ---------------------------------------------------------------- demo
+@frappe.whitelist(methods=["POST"])
+def load_demo() -> dict:
+	"""Sample teams, SLA policies, knowledge base and tickets made through the real flows."""
+	from help_center.utils import demo
+	from help_center.utils.roles import MANAGER
+
+	require(MANAGER)
+	return demo.load()
