@@ -1,0 +1,47 @@
+{
+ "app": "help_center",
+ "creation": "2026-12-10 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "help_center",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "house",
+   "link_to": "Help Tickets",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "book-open",
+   "link_to": "Help Knowledge Base",
+   "title": "Knowledge Base"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "users",
+   "link_to": "Help Customers",
+   "title": "Customers"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "Help Setup",
+   "title": "Setup"
+  }
+ ]
+}
