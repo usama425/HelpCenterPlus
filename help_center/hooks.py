@@ -45,3 +45,12 @@ website_route_rules = [
 # Customers see their own tickets; agents optionally only their teams'
 permission_query_conditions = {"Help Ticket": "help_center.utils.permissions.ticket_query"}
 has_permission = {"Help Ticket": "help_center.utils.permissions.ticket_permission"}
+
+scheduler_events = {
+	"cron": {
+		# SLA clocks, warnings and escalation
+		"*/10 * * * *": ["help_center.tasks.refresh_sla"],
+		"0 8 * * *": ["help_center.tasks.send_daily_digest"],
+	},
+	"hourly": ["help_center.tasks.hourly"],
+}
