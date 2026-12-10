@@ -1,0 +1,22 @@
+app_name = "help_center"
+app_title = "HelpCenter+"
+app_publisher = "Usama Abdullah"
+app_description = "Multi-channel helpdesk on Frappe: email, portal and API tickets, team auto-assignment, business-hours SLAs, canned responses, CSAT surveys and a public knowledge base"
+app_email = "uabdullah425@gmail.com"
+app_license = "MIT"
+required_apps = ["frappe"]
+
+add_to_apps_screen = [
+	{
+		"name": "help_center",
+		"logo": "/assets/help_center/images/helpcenter-logo.svg",
+		"title": "HelpCenter+",
+		"route": "/desk/helpcenter",
+		"has_permission": "help_center.utils.roles.has_app_permission",
+	}
+]
+
+# Assets
+app_include_css = "/assets/help_center/css/help_center.css"
+app_include_js = "/assets/help_center/js/help_center.js"
+web_include_css = "/assets/help_center/css/help_center_web.css"
