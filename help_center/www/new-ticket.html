@@ -42,6 +42,7 @@
 			if (!sent && read.size && navigator.sendBeacon) {
 				const data = new FormData();
 				data.append("articles", JSON.stringify([...read]));
+				if (frappe.csrf_token) data.append("csrf_token", frappe.csrf_token);
 				navigator.sendBeacon("/api/method/help_center.portal.kb_deflect", data);
 			}
 		});
