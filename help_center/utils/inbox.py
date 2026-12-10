@@ -27,6 +27,8 @@ def on_communication(comm, method=None) -> None:
 		or comm.communication_type != "Communication"
 	):
 		return
+	if frappe.flags.help_center_notice:
+		return  # our own notice (utils/emails.py), not an agent reply
 	if not frappe.db.exists("Help Ticket", comm.reference_name):
 		return
 	ticket = frappe.get_doc("Help Ticket", comm.reference_name)
