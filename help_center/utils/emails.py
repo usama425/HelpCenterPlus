@@ -124,6 +124,19 @@ def resolved(ticket) -> bool:
 	)
 
 
+def csat_request(ticket, links: list[dict]) -> bool:
+	if not _on("send_csat"):
+		return False
+	return _send(
+		ticket,
+		[ticket.raised_by],
+		subject_of(ticket, _("How did we do? {0}").format(ticket.subject)),
+		"help_csat_request",
+		{"links": links},
+		as_communication=False,
+	)
+
+
 def daily_digest(figures: dict) -> bool:
 	if not _on("send_daily_digest"):
 		return False

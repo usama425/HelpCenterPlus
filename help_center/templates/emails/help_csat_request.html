@@ -1,0 +1,8 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p>{{ _("Hello {0},").format((ticket.contact_name or "")|e) }}</p>
+	<p>{{ _("Your ticket {0} ({1}) is resolved. How happy are you with the help you got?").format("<b>" ~ ticket.name ~ "</b>", ticket.subject|e) }}</p>
+	<table style="border-collapse: separate; border-spacing: 6px; margin: 14px 0;"><tr>
+		{% for l in links %}<td><a href="{{ l.url }}" style="display: inline-block; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 10px; text-decoration: none; color: #b45309; font-size: 18px;">{{ "★" * l.rating }}</a></td>{% endfor %}
+	</tr></table>
+	<p style="color: #6b7280; font-size: 12px;">{{ _("One click is enough; you can add a comment on the next page.") }}</p>
+</div>
