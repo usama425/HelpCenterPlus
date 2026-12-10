@@ -1,0 +1,299 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-10 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "brand_name",
+  "support_email",
+  "logo",
+  "cb_1",
+  "portal_title",
+  "portal_intro",
+  "tickets_tab",
+  "default_team",
+  "default_ticket_type",
+  "default_priority",
+  "allow_guest_tickets",
+  "cb_2",
+  "wait_after_reply",
+  "auto_close_days",
+  "reopen_days",
+  "duplicate_window_hours",
+  "sla_section",
+  "default_sla_policy",
+  "at_risk_percent",
+  "cb_3",
+  "escalate_breached",
+  "notify_team_lead",
+  "feedback_tab",
+  "send_csat",
+  "csat_after_hours",
+  "csat_valid_days",
+  "cb_4",
+  "kb_enabled",
+  "kb_title",
+  "suggest_articles",
+  "notify_tab",
+  "notify_customer_on_create",
+  "notify_on_resolve",
+  "cb_5",
+  "notify_agent_on_assign",
+  "send_daily_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "reqd": 1,
+   "default": "HelpCenter+"
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email",
+   "options": "Email",
+   "description": "Shown on the portal and in emails to customers."
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "portal_title",
+   "fieldtype": "Data",
+   "label": "Portal Title",
+   "default": "Help Center"
+  },
+  {
+   "fieldname": "portal_intro",
+   "fieldtype": "Small Text",
+   "label": "Portal Introduction"
+  },
+  {
+   "fieldname": "tickets_tab",
+   "fieldtype": "Tab Break",
+   "label": "Tickets"
+  },
+  {
+   "fieldname": "default_team",
+   "fieldtype": "Link",
+   "label": "Default Team",
+   "options": "Help Team"
+  },
+  {
+   "fieldname": "default_ticket_type",
+   "fieldtype": "Link",
+   "label": "Default Ticket Type",
+   "options": "Help Ticket Type"
+  },
+  {
+   "fieldname": "default_priority",
+   "fieldtype": "Select",
+   "label": "Default Priority",
+   "options": "Low\nMedium\nHigh\nUrgent",
+   "default": "Medium"
+  },
+  {
+   "fieldname": "allow_guest_tickets",
+   "fieldtype": "Check",
+   "label": "Accept Tickets from Visitors without an Account",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wait_after_reply",
+   "fieldtype": "Check",
+   "label": "Set Waiting on Customer after an Agent Reply",
+   "default": "1"
+  },
+  {
+   "fieldname": "auto_close_days",
+   "fieldtype": "Int",
+   "label": "Close Resolved Tickets after (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "reopen_days",
+   "fieldtype": "Int",
+   "label": "Replies Reopen Closed Tickets within (days)",
+   "default": "14",
+   "description": "A later reply starts a new ticket that links to the old one."
+  },
+  {
+   "fieldname": "duplicate_window_hours",
+   "fieldtype": "Int",
+   "label": "Flag Duplicates within (hours)",
+   "default": "24"
+  },
+  {
+   "fieldname": "sla_section",
+   "fieldtype": "Section Break",
+   "label": "SLA"
+  },
+  {
+   "fieldname": "default_sla_policy",
+   "fieldtype": "Link",
+   "label": "Default SLA Policy",
+   "options": "Help SLA Policy"
+  },
+  {
+   "fieldname": "at_risk_percent",
+   "fieldtype": "Percent",
+   "label": "At Risk after (% of the Time Used)",
+   "default": "75"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "escalate_breached",
+   "fieldtype": "Check",
+   "label": "Raise the Priority of Breached Tickets",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_team_lead",
+   "fieldtype": "Check",
+   "label": "Tell the Team Lead about At Risk and Breached Tickets",
+   "default": "1"
+  },
+  {
+   "fieldname": "feedback_tab",
+   "fieldtype": "Tab Break",
+   "label": "Feedback and Knowledge Base"
+  },
+  {
+   "fieldname": "send_csat",
+   "fieldtype": "Check",
+   "label": "Ask for a Rating after Resolution",
+   "default": "1"
+  },
+  {
+   "fieldname": "csat_after_hours",
+   "fieldtype": "Int",
+   "label": "Ask after (hours)",
+   "default": "1"
+  },
+  {
+   "fieldname": "csat_valid_days",
+   "fieldtype": "Int",
+   "label": "Rating Link Valid for (days)",
+   "default": "14"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kb_enabled",
+   "fieldtype": "Check",
+   "label": "Publish the Knowledge Base",
+   "default": "1"
+  },
+  {
+   "fieldname": "kb_title",
+   "fieldtype": "Data",
+   "label": "KB Title",
+   "default": "Knowledge Base"
+  },
+  {
+   "fieldname": "suggest_articles",
+   "fieldtype": "Check",
+   "label": "Suggest Articles before a Ticket Is Sent",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_tab",
+   "fieldtype": "Tab Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "notify_customer_on_create",
+   "fieldtype": "Check",
+   "label": "Acknowledge New Tickets by Email",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_on_resolve",
+   "fieldtype": "Check",
+   "label": "Email the Customer when Resolved",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify_agent_on_assign",
+   "fieldtype": "Check",
+   "label": "Notify Agents of Assignments",
+   "default": "1"
+  },
+  {
+   "fieldname": "send_daily_digest",
+   "fieldtype": "Check",
+   "label": "Email a Daily Digest to Managers",
+   "default": "0"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-10 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Help Setup",
+ "name": "HelpCenter Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Help Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Help Agent",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Help KB Editor",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
