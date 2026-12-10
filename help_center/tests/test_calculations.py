@@ -277,3 +277,13 @@ class TestCannedResponses(UnitTestCase):
 		self.assertEqual(
 			calc.render_placeholders("{{ 7*7 }} {% for x in y %}", {}), "{{ 7*7 }} {% for x in y %}"
 		)
+
+
+class TestBacklogBuckets(UnitTestCase):
+	def test_buckets(self):
+		from help_center.help_tickets.report.help_backlog_ageing.help_backlog_ageing import bucket
+
+		self.assertEqual(
+			[bucket(d) for d in (0.2, 2, 5, 10, 20, 60)],
+			["Under 1 day", "1-3 days", "3-7 days", "1-2 weeks", "2-4 weeks", "Over 4 weeks"],
+		)
