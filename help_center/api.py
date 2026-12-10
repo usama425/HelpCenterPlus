@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from help_center.utils import customers
+from help_center.utils import customers, tickets
 
 
 def _doc(doctype: str, name: str, ptype: str = "write"):
@@ -16,3 +16,9 @@ def _doc(doctype: str, name: str, ptype: str = "write"):
 @frappe.whitelist()
 def invite_customer(customer: str) -> str:
 	return customers.ensure_portal_user(_doc("Help Customer", customer))
+
+
+# ---------------------------------------------------------------- tickets
+@frappe.whitelist()
+def merge_tickets(source: str, target: str) -> None:
+	tickets.merge(_doc("Help Ticket", source), _doc("Help Ticket", target))
