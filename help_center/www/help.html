@@ -1,0 +1,36 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hc-web">
+	<h1>{{ title }}</h1>
+	{% if settings.portal_intro %}<p class="lead">{{ settings.portal_intro|e }}</p>{% endif %}
+	<form class="hc-search" method="get" action="/help">
+		<input class="form-control" type="search" name="q" value="{{ q|e }}" placeholder="{{ _('Search for answers') }}" autofocus>
+		<button class="btn btn-primary" type="submit">{{ _("Search") }}</button>
+	</form>
+	{% if results is not none %}
+		<h3>{{ _("Results for “{0}”").format(q|e) }}</h3>
+		{% for r in results %}
+		<div class="hc-card-web" style="margin-bottom: 10px;"><h3><a href="/help/article/{{ r.route }}">{{ r.title|e }}</a></h3><div class="meta">{{ r.snippet|e }}</div></div>
+		{% else %}
+		<p>{{ _("Nothing matched.") }} <a href="/new-ticket?subject={{ q|urlencode }}">{{ _("Ask us instead") }}</a></p>
+		{% endfor %}
+	{% else %}
+		{% if featured %}
+		<h3>{{ _("Popular answers") }}</h3>
+		<ul>{% for a in featured %}<li><a href="/help/article/{{ a.route }}">{{ a.title|e }}</a></li>{% endfor %}</ul>
+		{% endif %}
+		<div class="hc-cards">
+			{% for c in categories %}
+			<div class="hc-card-web">
+				<h3>{% if c.icon %}{{ c.icon }} {% endif %}<a href="/help/{{ c.route }}">{{ c.category_name|e }}</a></h3>
+				{% if c.description %}<div class="meta">{{ c.description|e }}</div>{% endif %}
+				<ul style="margin: 8px 0 0; padding-left: 18px;">{% for a in c.top %}<li><a href="/help/article/{{ a.route }}">{{ a.title|e }}</a></li>{% endfor %}</ul>
+				<div class="meta" style="margin-top: 6px;">{{ _("{0} article(s)").format(c.article_count or 0) }}</div>
+			</div>
+			{% endfor %}
+		</div>
+	{% endif %}
+	<p class="lead" style="margin-top: 24px;">{{ _("Can't find it?") }} <a href="/new-ticket">{{ _("Contact support") }}</a>{% if frappe.session.user != "Guest" %} · <a href="/my-tickets">{{ _("My tickets") }}</a>{% endif %}</p>
+</div>
+{% endblock %}
