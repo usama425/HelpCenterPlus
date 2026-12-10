@@ -20,3 +20,7 @@ add_to_apps_screen = [
 app_include_css = "/assets/help_center/css/help_center.css"
 app_include_js = "/assets/help_center/js/help_center.js"
 web_include_css = "/assets/help_center/css/help_center_web.css"
+
+# Installation
+after_install = "help_center.install.after_install"
+before_tests = "help_center.install.before_tests"
