@@ -1,0 +1,41 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hc-web">
+	{% if not ticket %}
+	<h1>{{ _("Ticket not found") }}</h1>
+	<p class="lead">{{ _("The link may be old, or the ticket belongs to someone else.") }} <a href="/help">{{ _("Help centre") }}</a></p>
+	{% else %}
+	<h1>{{ ticket.subject|e }}</h1>
+	<p class="lead">{{ ticket.name }} · <span class="hc-status {{ ticket.status|replace(' ', '-') }}">{{ _(ticket.status) }}</span> · {{ _("opened {0}").format(frappe.utils.pretty_date(ticket.creation)) }}</p>
+	<div class="hc-thread">
+		<div class="hc-msg"><span class="who">{{ (ticket.contact_name or ticket.raised_by or "")|e }}</span><span class="when">{{ frappe.utils.format_datetime(ticket.creation) }}</span><div class="body">{{ frappe.utils.sanitize_html(ticket.description or "") }}</div></div>
+		{% for m in messages %}
+		<div class="hc-msg {% if m.sent_or_received == 'Sent' %}agent{% else %}{% endif %}"><span class="who">{% if m.sent_or_received == 'Sent' %}{{ _("Support") }}{% else %}{{ (m.sender_full_name or m.sender or "")|e }}{% endif %}</span><span class="when">{{ frappe.utils.format_datetime(m.communication_date) }}</span><div class="body">{{ m.content }}</div></div>
+		{% endfor %}
+	</div>
+	{% if ticket.status == "Resolved" and ticket.resolution_notes %}<div class="hc-result"><b>{{ _("Resolution") }}</b><div>{{ frappe.utils.sanitize_html(ticket.resolution_notes) }}</div></div>{% endif %}
+	{% if can_reply %}
+	<form class="hc-reply-form" style="margin-top: 18px;">
+		<div class="form-group"><label>{{ _("Reply") }}</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
+		<button class="btn btn-primary" type="submit">{{ _("Send reply") }}</button>
+		{% if ticket.status not in ("Resolved", "Closed") %}<button class="btn btn-default hc-solved" type="button">{{ _("This solved my problem") }}</button>{% endif %}
+	</form>
+	<script>
+	frappe.ready(function () {
+		const args = { ticket: {{ ticket.name | tojson }}, key: {{ key | tojson }} };
+		const form = document.querySelector(".hc-reply-form");
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			frappe.call({ method: "help_center.portal.reply", type: "POST", freeze: true, args: { ...args, message: form.message.value }, callback: () => window.location.reload() });
+		});
+		const solved = form.querySelector(".hc-solved");
+		if (solved) solved.addEventListener("click", () => frappe.call({ method: "help_center.portal.mark_solved", type: "POST", args, callback: () => window.location.reload() }));
+	});
+	</script>
+	{% else %}
+	<p class="meta">{{ _("This ticket is closed. Reply by email or open a new ticket if you need more help.") }}</p>
+	{% endif %}
+	{% endif %}
+</div>
+{% endblock %}

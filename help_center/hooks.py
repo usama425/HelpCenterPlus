@@ -31,7 +31,13 @@ doc_events = {
 }
 
 # The help centre
+portal_menu_items = [
+	{"title": "My Tickets", "route": "/my-tickets", "role": "Help Customer"},
+	{"title": "Help Centre", "route": "/help"},
+]
+
 website_route_rules = [
+	{"from_route": "/my-tickets/<name>", "to_route": "my-ticket"},
 	{"from_route": "/help/article/<article>", "to_route": "help-article"},
 	{"from_route": "/help/<category>", "to_route": "help-category"},
 ]

@@ -1,0 +1,18 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hc-web">
+	<h1>{{ _("My Tickets") }}</h1>
+	<p class="lead"><a class="btn btn-sm btn-primary" href="/new-ticket">{{ _("New ticket") }}</a> <a href="/help">{{ _("Search the help centre") }}</a></p>
+	{% if not tickets %}
+	<p>{{ _("You have no tickets yet.") }}</p>
+	{% else %}
+	<table class="hc-table-web">
+		<tr><th>{{ _("Ticket") }}</th><th>{{ _("Subject") }}</th><th>{{ _("Status") }}</th><th>{{ _("Updated") }}</th></tr>
+		{% for t in tickets %}
+		<tr><td><a href="/my-tickets/{{ t.name }}">{{ t.name }}</a></td><td>{{ t.subject|e }}</td><td><span class="hc-status {{ t.status|replace(' ', '-') }}">{{ _(t.status) }}</span></td><td>{{ frappe.utils.pretty_date(t.modified) }}</td></tr>
+		{% endfor %}
+	</table>
+	{% endif %}
+</div>
+{% endblock %}

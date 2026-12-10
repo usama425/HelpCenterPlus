@@ -1,0 +1,70 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hc-web">
+	<h1>{{ _("Contact Support") }}</h1>
+	<p class="lead">{{ _("Tell us what is going on and we will reply by email.") }}</p>
+	<form class="hc-form hc-ticket-form">
+		{% if not customer %}
+		<div class="form-group"><label>{{ _("Your name") }}</label><input class="form-control" name="full_name" maxlength="140" required></div>
+		<div class="form-group"><label>{{ _("Your email") }}</label><input class="form-control" type="email" name="email" required></div>
+		{% else %}{% endif %}
+		<div class="form-group full"><label>{{ _("Subject") }}</label><input class="form-control" name="subject" maxlength="140" value="{{ subject|e }}" required></div>
+		{% if types %}<div class="form-group"><label>{{ _("Type") }}</label><select class="form-control" name="ticket_type"><option value=""></option>{% for t in types %}<option value="{{ t.name|e }}">{{ t.name|e }}</option>{% endfor %}</select></div>{% else %}{% endif %}
+		<div class="full hc-suggestions"></div>
+		<div class="form-group full"><label>{{ _("Describe the problem") }}</label><textarea class="form-control" name="description" rows="7" required></textarea></div>
+		<div class="form-group full"><label>{{ _("Attachments (up to 5)") }}</label><input class="form-control" type="file" name="files" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"></div>
+		<div class="full"><button class="btn btn-primary" type="submit">{{ _("Send") }}</button></div>
+	</form>
+	<div class="hc-done"></div>
+	<script>
+	frappe.ready(function () {
+		const form = document.querySelector(".hc-ticket-form");
+		const box = form.querySelector(".hc-suggestions");
+		const esc = (s) => frappe.utils.escape_html(String(s == null ? "" : s));
+		const T = { maybe: {{ _("These articles may answer it:") | tojson }}, sent: {{ _("Thank you. Ticket {0} is open; we emailed you a link to follow it.") | tojson }}, view: {{ _("View the ticket") | tojson }} };
+		const suggest = {{ suggest | tojson }};
+		const read = new Set();
+		let timer = null, sent = false;
+		function lookup() {
+			if (!suggest || form.subject.value.trim().length < 4) return;
+			frappe.call({ method: "help_center.portal.kb_suggest", args: { subject: form.subject.value, description: form.description.value }, callback: (r) => {
+				const rows = r.message || [];
+				box.innerHTML = rows.length ? '<div class="hc-suggest"><b>' + esc(T.maybe) + "</b><ul>" + rows.map((a) => '<li><a target="_blank" data-name="' + esc(a.name) + '" href="/help/article/' + encodeURIComponent(a.route) + '">' + esc(a.title) + "</a></li>").join("") + "</ul></div>" : "";
+			} });
+		}
+		const later = () => { clearTimeout(timer); timer = setTimeout(lookup, 600); };
+		form.subject.addEventListener("input", later);
+		form.description.addEventListener("input", later);
+		box.addEventListener("click", (e) => { const a = e.target.closest("a[data-name]"); if (a) read.add(a.dataset.name); });
+		window.addEventListener("pagehide", () => {
+			// read a suggestion and left without sending: the article saved a ticket
+			if (!sent && read.size && navigator.sendBeacon) {
+				const data = new FormData();
+				data.append("articles", JSON.stringify([...read]));
+				navigator.sendBeacon("/api/method/help_center.portal.kb_deflect", data);
+			}
+		});
+		lookup();
+		function read_file(file) {
+			return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file); });
+		}
+		form.addEventListener("submit", async function (e) {
+			e.preventDefault();
+			const d = new FormData(form);
+			const attachments = [];
+			for (const f of Array.from(form.files.files).slice(0, 5)) attachments.push({ file_name: f.name, data: await read_file(f) });
+			const args = { attachments: JSON.stringify(attachments), read_articles: JSON.stringify([...read]) };
+			["subject", "description", "ticket_type", "email", "full_name"].forEach((k) => (args[k] = d.get(k)));
+			frappe.call({ method: "help_center.portal.new_ticket", type: "POST", freeze: true, args, callback: (r) => {
+				if (!r.message) return;
+				sent = true;
+				form.style.display = "none";
+				const link = "/my-tickets/" + encodeURIComponent(r.message.ticket) + "?key=" + encodeURIComponent(r.message.key);
+				document.querySelector(".hc-done").innerHTML = '<div class="hc-result">' + esc(T.sent.replace("{0}", r.message.ticket)) + ' <a href="' + link + '">' + esc(T.view) + "</a></div>";
+			} });
+		});
+	});
+	</script>
+</div>
+{% endblock %}
