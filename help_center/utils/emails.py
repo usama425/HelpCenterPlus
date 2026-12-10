@@ -47,18 +47,23 @@ def _send(ticket, recipients, subject: str, template: str, args: dict, as_commun
 			# filed on the ticket like an agent reply, so it shows on the timeline and replies thread
 			from frappe.core.doctype.communication.email import make
 
-			make(
-				doctype="Help Ticket",
-				name=ticket.name,
-				subject=subject,
-				content=message,
-				recipients=", ".join(recipients),
-				sender=frappe.db.get_value("Email Account", ticket.email_account, "email_id")
-				if ticket.email_account
-				else None,
-				send_email=True,
-				communication_medium="Email",
-			)
+			# our own notices are not agent replies: utils/inbox.py ignores them
+			frappe.flags.help_center_notice = True
+			try:
+				make(
+					doctype="Help Ticket",
+					name=ticket.name,
+					subject=subject,
+					content=message,
+					recipients=", ".join(recipients),
+					sender=frappe.db.get_value("Email Account", ticket.email_account, "email_id")
+					if ticket.email_account
+					else None,
+					send_email=True,
+					communication_medium="Email",
+				)
+			finally:
+				frappe.flags.help_center_notice = False
 		else:
 			frappe.sendmail(
 				recipients=recipients,
