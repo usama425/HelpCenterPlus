@@ -1,0 +1,45 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="hc-web">
+	<div class="hc-crumbs"><a href="/help">{{ _("Help") }}</a> › <a href="/help/{{ category.route }}">{{ category.category_name|e }}</a></div>
+	<h1>{{ article.title|e }}</h1>
+	<p class="meta">{{ _("{0} min read").format(article.reading_minutes or 1) }}{% if article.modified %} · {{ _("Updated {0}").format(frappe.utils.formatdate(article.modified)) }}{% endif %}</p>
+	<div class="hc-article">{{ article.content }}</div>
+	<div class="hc-helpful" data-article="{{ article.name }}">
+		<span>{{ _("Was this helpful?") }}</span>
+		<button class="btn btn-sm btn-default hc-vote" data-helpful="1">{{ _("Yes") }}</button>
+		<button class="btn btn-sm btn-default hc-vote" data-helpful="0">{{ _("No") }}</button>
+		<div class="hc-vote-more" style="display: none; margin-top: 10px;">
+			<textarea class="form-control hc-vote-comment" rows="3" placeholder="{{ _('What was missing?') }}"></textarea>
+			<button class="btn btn-sm btn-primary hc-vote-send" style="margin-top: 6px;">{{ _("Send") }}</button>
+		</div>
+		<div class="hc-vote-thanks meta" style="display: none;"></div>
+	</div>
+	{% if related %}
+	<h3 style="margin-top: 24px;">{{ _("Related articles") }}</h3>
+	<ul>{% for r in related %}<li><a href="/help/article/{{ r.route }}">{{ r.title|e }}</a></li>{% endfor %}</ul>
+	{% endif %}
+	<p class="lead" style="margin-top: 24px;">{{ _("Still stuck?") }} <a href="/new-ticket?subject={{ article.title|urlencode }}">{{ _("Contact support") }}</a></p>
+	<script>
+	frappe.ready(function () {
+		const box = document.querySelector(".hc-helpful");
+		const key = localStorage.getItem("hc_session") || (Math.random().toString(36).slice(2) + Date.now().toString(36));
+		localStorage.setItem("hc_session", key);
+		let helpful = null;
+		const send = (comment) => frappe.call({
+			method: "help_center.portal.kb_feedback", type: "POST",
+			args: { article: box.dataset.article, helpful: helpful, comment: comment || "", session_key: key },
+			callback: (r) => { box.querySelector(".hc-vote-thanks").style.display = "block"; box.querySelector(".hc-vote-thanks").textContent = r.message ? r.message.thanks : ""; },
+		});
+		box.querySelectorAll(".hc-vote").forEach((b) => b.addEventListener("click", () => {
+			helpful = Number(b.dataset.helpful);
+			box.querySelectorAll(".hc-vote").forEach((x) => (x.disabled = true));
+			send("");
+			if (!helpful) box.querySelector(".hc-vote-more").style.display = "block";
+		}));
+		box.querySelector(".hc-vote-send").addEventListener("click", () => { send(box.querySelector(".hc-vote-comment").value); box.querySelector(".hc-vote-more").style.display = "none"; });
+	});
+	</script>
+</div>
+{% endblock %}
