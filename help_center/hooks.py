@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "help_center",
 		"logo": "/assets/help_center/images/helpcenter-logo.svg",
 		"title": "HelpCenter+",
-		"route": "/desk/helpcenter",
+		"route": "/app/helpcenter",
 		"has_permission": "help_center.utils.roles.has_app_permission",
 	}
 ]

@@ -1,7 +1,7 @@
 frappe.provide("help_center");
 
-// where the desk lives: /desk from Frappe v16, /app before
-help_center.desk = "/desk";
+// where the desk lives: /app before Frappe v16
+help_center.desk = "/app";
 
 help_center.COLORS = {
 	Open: "red",
