@@ -7,17 +7,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-FREE_MAIL = {
-	"gmail.com",
-	"yahoo.com",
-	"hotmail.com",
-	"outlook.com",
-	"live.com",
-	"icloud.com",
-	"aol.com",
-	"proton.me",
-	"protonmail.com",
-}
+from help_center.utils.organisation_rules import FREE_MAIL
 
 
 class HelpOrganisation(Document):

@@ -23,6 +23,8 @@ web_include_css = "/assets/help_center/css/help_center_web.css"
 
 # Installation
 after_install = "help_center.install.after_install"
+after_migrate = "help_center.install.after_migrate"
+before_uninstall = "help_center.install.before_uninstall"
 before_tests = "help_center.install.before_tests"
 
 # Email on tickets: replies reopen or wait, agent replies stamp the first response
