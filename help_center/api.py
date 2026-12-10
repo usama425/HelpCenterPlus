@@ -32,12 +32,12 @@ def canned_responses(ticket: str) -> list[dict]:
 	doc = _doc("Help Ticket", ticket, "read")
 	rows = frappe.get_all(
 		"Help Canned Response",
-		filters={"team": ("in", ["", doc.team or ""])},
 		or_filters={"is_shared": 1, "owner": frappe.session.user},
 		fields=["name", "title", "team", "set_status", "set_priority", "usage_count"],
 		order_by="usage_count desc, title asc",
 	)
-	return rows
+	# a response without a team is for everyone
+	return [r for r in rows if not r.team or r.team == doc.team]
 
 
 @frappe.whitelist()
