@@ -194,12 +194,20 @@ def inbox(view: str = "mine") -> list[dict]:
 		filters["sla_status"] = ("in", ("At Risk", "Breached"))
 	elif view == "waiting":
 		filters["status"] = "Waiting on Customer"
-	return frappe.get_list(
-		"Help Ticket",
-		filters=filters,
-		fields=INBOX_FIELDS,
-		order_by="field(priority, 'Urgent', 'High', 'Medium', 'Low'), resolution_due asc",
-		limit_page_length=300,
+	rows = frappe.get_list(
+		"Help Ticket", filters=filters, fields=INBOX_FIELDS, order_by="modified desc", limit_page_length=300
+	)
+	# most urgent first, then whatever is due soonest
+	rank = {p: i for i, p in enumerate(reversed(calc.PRIORITIES))}
+	far = frappe.utils.get_datetime("2999-12-31")
+	return sorted(
+		rows,
+		key=lambda r: (
+			rank.get(r.priority, 9),
+			frappe.utils.get_datetime(r.first_response_due if not r.first_responded_on else r.resolution_due)
+			if (r.first_response_due or r.resolution_due)
+			else far,
+		),
 	)
 
 
