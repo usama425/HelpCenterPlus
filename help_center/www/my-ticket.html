@@ -9,12 +9,12 @@
 	<h1>{{ ticket.subject|e }}</h1>
 	<p class="lead">{{ ticket.name }} · <span class="hc-status {{ ticket.status|replace(' ', '-') }}">{{ _(ticket.status) }}</span> · {{ _("opened {0}").format(frappe.utils.pretty_date(ticket.creation)) }}</p>
 	<div class="hc-thread">
-		<div class="hc-msg"><span class="who">{{ (ticket.contact_name or ticket.raised_by or "")|e }}</span><span class="when">{{ frappe.utils.format_datetime(ticket.creation) }}</span><div class="body">{{ frappe.utils.sanitize_html(ticket.description or "") }}</div></div>
+		<div class="hc-msg"><span class="who">{{ (ticket.contact_name or ticket.raised_by or "")|e }}</span><span class="when">{{ frappe.utils.format_datetime(ticket.creation) }}</span><div class="body">{{ description_html }}</div></div>
 		{% for m in messages %}
 		<div class="hc-msg {% if m.sent_or_received == 'Sent' %}agent{% else %}{% endif %}"><span class="who">{% if m.sent_or_received == 'Sent' %}{{ _("Support") }}{% else %}{{ (m.sender_full_name or m.sender or "")|e }}{% endif %}</span><span class="when">{{ frappe.utils.format_datetime(m.communication_date) }}</span><div class="body">{{ m.content }}</div></div>
 		{% endfor %}
 	</div>
-	{% if ticket.status == "Resolved" and ticket.resolution_notes %}<div class="hc-result"><b>{{ _("Resolution") }}</b><div>{{ frappe.utils.sanitize_html(ticket.resolution_notes) }}</div></div>{% endif %}
+	{% if ticket.status == "Resolved" and ticket.resolution_notes %}<div class="hc-result"><b>{{ _("Resolution") }}</b><div>{{ resolution_html }}</div></div>{% endif %}
 	{% if can_reply %}
 	<form class="hc-reply-form" style="margin-top: 18px;">
 		<div class="form-group"><label>{{ _("Reply") }}</label><textarea class="form-control" name="message" rows="5" required></textarea></div>
