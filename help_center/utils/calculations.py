@@ -376,10 +376,7 @@ def render_placeholders(template, context: dict) -> str:
 	def value(match):
 		current = context
 		for part in match.group(1).split("."):
-			if isinstance(current, dict):
-				current = current.get(part)
-			else:
-				current = getattr(current, part, None)
+			current = current.get(part) if isinstance(current, dict) else getattr(current, part, None)
 			if current is None:
 				return ""
 		return html.escape(str(current))

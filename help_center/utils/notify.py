@@ -1,5 +1,7 @@
 """Who hears about what: desk notifications and live updates. Emails go out from utils/emails.py."""
 
+import contextlib
+
 import frappe
 from frappe import _
 
@@ -8,10 +10,8 @@ from help_center.utils.roles import MANAGER
 
 def publish(kind: str, **data) -> None:
 	"""Tell open HelpCenter+ pages that something changed; they reload what they show."""
-	try:
+	with contextlib.suppress(Exception):
 		frappe.publish_realtime("help_update", {"kind": kind, **data}, after_commit=True)
-	except Exception:
-		pass
 
 
 def users_with_roles(roles=(MANAGER,)) -> list[str]:

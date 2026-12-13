@@ -55,11 +55,11 @@ def import_customers(limit: int = 2000) -> dict:
 		)
 		domains = sorted({domain_of(c.email_id) for c in contacts} - FREE_MAIL - {""})
 		if not org:
-			taken = set(
+			taken = {
 				d
 				for row in frappe.get_all("Help Organisation", pluck="domains")
 				for d in (row or "").splitlines()
-			)
+			}
 			doc = frappe.get_doc(
 				{
 					"doctype": "Help Organisation",
