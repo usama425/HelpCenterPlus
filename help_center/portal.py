@@ -164,7 +164,7 @@ def ticket_view(name: str, key: str | None = None) -> dict:
 	return {
 		"ticket": ticket,
 		"messages": [{**m, "content": frappe.utils.sanitize_html(m.content or "")} for m in messages],
-		"key": key if key else None,
+		"key": key or None,
 		"can_reply": ticket.status != "Closed",
 	}
 

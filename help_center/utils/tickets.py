@@ -238,7 +238,7 @@ def validate(doc) -> None:
 		sla.on_status_change(doc, before.status)
 		if doc.status == "Closed":
 			doc.closed_on = doc.closed_on or now_datetime()
-		elif doc.status not in ("Closed",):
+		elif doc.status != "Closed":
 			doc.closed_on = None
 	else:
 		sla.refresh(doc)

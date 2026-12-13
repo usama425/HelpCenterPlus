@@ -164,6 +164,6 @@ def refresh(ticket, now=None) -> str:
 	ticket.sla_status = calc.worst_status(response, resolution_state)
 	if ticket.status in DONE:
 		ticket.sla_status = "Breached" if ticket.resolution_breached or ticket.response_breached else "Met"
-	elif is_paused and ticket.sla_status not in ("Breached",):
+	elif is_paused and ticket.sla_status != "Breached":
 		ticket.sla_status = "Paused"
 	return ticket.sla_status
