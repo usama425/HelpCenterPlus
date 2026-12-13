@@ -72,14 +72,12 @@ def first_mail(ticket, comm) -> None:
 		if channel:
 			ticket.via_channel = channel
 			tickets.apply_defaults(ticket)
-	before_team = ticket.team
 	tickets.apply_routing(ticket)
 	sla.apply(ticket)
 	sla.refresh(ticket)
 	_save(ticket)
-	if ticket.team and (ticket.team != before_team or not ticket.agent):
-		if not ticket.agent:
-			tickets.auto_assign(ticket)
+	if ticket.team and not ticket.agent:
+		tickets.auto_assign(ticket)
 	from help_center.utils import emails
 
 	emails.auto_reply(ticket)
