@@ -36,7 +36,9 @@ def desk_url(path: str = "", full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("helpcenter-settings"), _("HelpCenter Settings"))
+	url = desk_url("helpcenter-settings")
+	label = _("HelpCenter Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def erpnext_installed() -> bool:
