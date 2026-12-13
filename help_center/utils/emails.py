@@ -73,10 +73,11 @@ def _send(ticket, recipients, subject: str, template: str, args: dict, as_commun
 				reference_name=ticket.name if ticket else None,
 				delayed=True,
 			)
-		return True
 	except Exception:
 		frappe.log_error(title=f"HelpCenter+: could not send {template}")
 		return False
+	else:
+		return True
 
 
 def subject_of(ticket, text: str) -> str:
