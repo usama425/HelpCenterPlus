@@ -129,8 +129,8 @@ def business_minutes_between(start, end, schedule: dict | None = None) -> float:
 def paused_minutes(pauses, schedule: dict | None = None, until=None) -> float:
 	"""Working minutes inside pause intervals [(from, to or None while still paused)]."""
 	total = 0.0
-	for start, end in pauses or ():
-		end = end or until
+	for start, resumed in pauses or ():
+		end = resumed or until
 		if start and end:
 			total += business_minutes_between(start, end, schedule)
 	return round(total, 2)
